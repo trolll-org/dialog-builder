@@ -14,16 +14,26 @@ You get a page to look at, an SQL file, and a LangPack with the new window.
 
 ## Install
 
-In Claude Code:
+Needs [Node.js](https://nodejs.org) 22.13 or newer.
+
+**The short way.** Write to Claude Code:
+
+```
+Install the skill https://github.com/trolll-org/dialog-builder
+```
+
+It copies the folder `skills/npc-dialog` into `~/.claude/skills/`. You can copy it yourself, too. For a new version, write the same again. To remove the skill, delete the folder.
+
+**As a plugin,** with updates through the catalog:
 
 ```
 /plugin marketplace add trolll-org/plugins
 /plugin install trolll-dialog-builder@trolll
 ```
 
-Then just ask for an NPC, or type `/trolll-dialog-builder:npc-dialog`. Needs [Node.js](https://nodejs.org) 22.13 or newer.
+Choose one of the two, not both. Then just ask for an NPC, or type `/npc-dialog` (`/trolll-dialog-builder:npc-dialog` for the plugin).
 
-Another agent that reads `SKILL.md`: copy the folder `skills/npc-dialog` into its skills folder.
+Another agent that reads `SKILL.md`: copy the same folder into its skills folder.
 
 ## What it does on your computer
 
@@ -47,7 +57,7 @@ You should not trust a stranger's plugin for a game server. This one is small en
 2. **Read it.** The instructions are [SKILL.md](skills/npc-dialog/SKILL.md) and three short references. Everything that touches files is in [files.mjs](skills/npc-dialog/scripts/files.mjs). No code is minified.
 3. **Run the tests.** `node --test` in this folder. [safety.test.mjs](tests/safety.test.mjs) fails if the code gets a network call, a hook, a dependency or a hidden character.
 4. **Ask your own assistant:** "Read this repository and tell me everything it can do to my computer."
-5. **Stay on the version you checked.** The catalog pins an exact commit, and Claude Code does not update plugins of third-party catalogs by itself.
+5. **Stay on the version you checked.** The catalog pins an exact commit, and Claude Code does not update plugins of third-party catalogs by itself. A copied skill is the latest version on the day you copied it, and stays as it is until you replace it.
 
 What we cannot promise is written down too: [SECURITY.md](SECURITY.md).
 
