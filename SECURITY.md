@@ -16,7 +16,7 @@ Worth reporting: a write outside the dialog folder, any network request, code fr
 | No dependencies, no minified or encoded code, no binary files | the same test |
 | Works with Node's permission model on, and leaves other files alone | `tests/tool.test.mjs` |
 
-The tests run on every push for Windows, macOS and Linux.
+The tests run on every push for Windows and Linux.
 
 ## What we cannot promise
 

@@ -33,13 +33,12 @@
 
 ## Тесты
 
-После каждого изменения все тесты запускаются на девяти машинах. Результаты обновляются сами:
+После каждого изменения все тесты запускаются на шести машинах. Результаты обновляются сами:
 
 | | Node 22 | Node 24 | Node 26 |
 |---|:---:|:---:|:---:|
 | **Windows** | [![Windows, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Windows, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Windows, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
 | **Linux** | [![Linux, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Linux, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Linux, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
-| **macOS** | [![macOS, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![macOS, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![macOS, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
 
 ## Установка
 
