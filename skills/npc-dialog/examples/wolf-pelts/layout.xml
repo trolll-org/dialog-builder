@@ -1,0 +1,36 @@
+<GUIText ver=2>
+
+<text no=0>
+<p>Good to see you, *4%1*9.&nl;Wolves come down to the road every night, and I have only two hands.&nl;&nl;</p>
+<p color=FF66CC33 act=0 val=1>[Can I help?]&nl;</p>
+<p color=FF99CC33 act=0 val=99>&nl;[Leave]</p>
+</text>
+
+<text no=1>
+<p>Bring me 5 wolf pelts. I pay 3000 adena, and the road will be a little safer.&nl;&nl;</p>
+<p color=FF66CC33 act=0 val=2>[I will do it]&nl;</p>
+<p color=FF99CC33 link=0>[Back]</p>
+</text>
+
+<text no=2>
+<p>The pack hunts north of the bridge. Come back with 5 pelts.&nl;&nl;</p>
+<p color=FF66CC33 act=0 val=3>[Here are the pelts]&nl;</p>
+<p color=FF99CC33 act=0 val=99>&nl;[Leave]</p>
+</text>
+
+<text no=3>
+<p>You have only *3%1*9 of 5. The wolves will not wait, and neither should you.&nl;&nl;</p>
+<p color=FF99CC33 act=0 val=99>[Leave]</p>
+</text>
+
+<text no=4>
+<p>Fine pelts! Here is your 3000 adena. Travellers will thank you, *4%1*9.&nl;&nl;</p>
+<p color=FF99CC33 act=0 val=99>[Leave]</p>
+</text>
+
+<text no=5>
+<p>The road has been quiet since you helped, *4%1*9. Safe travels.&nl;&nl;</p>
+<p color=FF99CC33 act=0 val=99>[Leave]</p>
+</text>
+
+</GUIText>

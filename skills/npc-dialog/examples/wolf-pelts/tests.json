@@ -1,0 +1,30 @@
+[
+  {
+    "name": "takes the quest, comes back with the pelts, is paid once",
+    "player": { "name": "Aren", "items": { "409": 100, "900101": 6 } },
+    "steps": [
+      { "click": 0, "page": 0 },
+      { "click": 1, "page": 1 },
+      { "click": 2, "page": 2, "flags": { "1010": 1 } },
+      { "click": 3, "page": 4, "items": { "900101": 1, "409": 3100 }, "flags": { "1010": 99 } },
+      { "click": 0, "page": 5, "items": { "409": 3100 } }
+    ]
+  },
+  {
+    "name": "comes back without enough pelts",
+    "player": { "items": { "900101": 4 }, "flags": { "1010": 1 } },
+    "steps": [
+      { "click": 0, "page": 2 },
+      { "click": 3, "page": 3, "items": { "900101": 4 }, "flags": { "1010": 1 } }
+    ]
+  },
+  {
+    "name": "goes back from the offer and leaves",
+    "steps": [
+      { "click": 0, "page": 0 },
+      { "click": 1, "page": 1 },
+      { "link": 0, "page": 0 },
+      { "click": 99, "page": null }
+    ]
+  }
+]

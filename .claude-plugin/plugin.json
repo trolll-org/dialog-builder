@@ -1,0 +1,11 @@
+{
+  "name": "trolll-dialog-builder",
+  "displayName": "Trolll Dialog Builder",
+  "version": "0.1.0",
+  "description": "NPC dialogs and quests for R2 Online servers: writes the window and the script, checks them against each other, plays them click by click and exports SQL and LangPack. Offline: no hooks, no MCP servers, no dependencies.",
+  "author": { "name": "Trolll", "url": "https://editor.trolll.org" },
+  "homepage": "https://github.com/trolll-org/dialog-builder",
+  "repository": "https://github.com/trolll-org/dialog-builder",
+  "license": "GPL-3.0-or-later",
+  "keywords": ["r2-online", "npc", "dialog", "quest", "game-server", "langpack"]
+}

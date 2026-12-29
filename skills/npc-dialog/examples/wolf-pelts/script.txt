@@ -1,0 +1,48 @@
+// Hunter Mira: 5 wolf pelts for 3000 adena, once.
+// Item 900101 = wolf pelt, item 409 = adena, flag 1010 = this quest (0 new, 1 taken, 99 done).
+
+var param menu
+var string name
+var int quest
+var int pelts
+
+name = getname()
+quest = getflag(1010)
+pelts = getitem(900101)
+
+if menu == 99
+	script_exit()
+endif
+
+// Done: the same page whatever was clicked
+if quest == 99
+	opendialog(5, name)
+	script_exit()
+endif
+
+// Taken: hand in or remind
+if quest == 1
+	if menu == 3
+		if pelts < 5
+			opendialog(3, pelts)
+			script_exit()
+		endif
+		setflag(1010, 99)
+		popitem(900101, 5)
+		pushitem(409, 3000)
+		opendialog(4, name)
+		script_exit()
+	endif
+	opendialog(2)
+	script_exit()
+endif
+
+// Not taken yet
+if menu == 1
+	opendialog(1, name)
+elseif menu == 2
+	setflag(1010, 1)
+	opendialog(2)
+else
+	opendialog(0, name)
+endif
