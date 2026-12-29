@@ -29,7 +29,7 @@ Another agent that reads `SKILL.md`: copy the folder `skills/npc-dialog` into it
 
 | | |
 |---|---|
-| Reads | your project folder, and a `LangPack.tsv` if you name one |
+| Reads | your project folder, and the LangPack file of a client (`LangPack.tsv`, `LangPaRU.tsv`) if you name one |
 | Writes | only into `npc-dialogs/` of your project |
 | Runs | one command: `node … dialog.mjs`. Your assistant asks before running it, unless you have allowed it yourself |
 | Network | none |

@@ -35,7 +35,7 @@ Every page needs a way out: `act=0 val=99` with `if menu == 99` / `script_exit()
 - `*N` changes the color inside a text, `*9` returns to white: `*1` red, `*2` green, `*3` orange, `*4` yellow, `*5` cyan, `*6` pink, `*7` gray, `*8` sand, `*0` black. Not inside a button: the text after the star is no longer clickable.
 - `%1` and `%2` are filled by `opendialog(page, val1, val2)`. They stay filled while the player turns pages with `link`, and are shown as `%1` when the `opendialog` passed nothing. So pass the value on every `opendialog` from which such a page can be reached.
 - A quote must not be the last character of a line inside the text: the LangPack row would end there.
-- The whole window holds at most 8191 characters. The window is about 320 pixels wide and scrolls: two to five short lines a page read best.
+- The whole window holds at most 8191 characters. The window is about 320 pixels wide and scrolls: two to five short lines a page read best. A line longer than about 50 characters is broken at any letter, in the middle of a word too: put `&nl;` where a line should end.
 
 ## Other tags inside a page
 

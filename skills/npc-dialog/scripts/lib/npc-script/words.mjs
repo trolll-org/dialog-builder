@@ -151,7 +151,7 @@ export const FUNCTIONS = [
     f('getcurweight', 0, 'int', 'read', 'getcurweight()', 'Current carried weight.'),
     f('getmaxweight', 0, 'int', 'read', 'getmaxweight()', 'Maximum carried weight.'),
     f('getitemweight', 2, 'int', 'read', 'getitemweight(itemId, count)', 'Weight of count items.'),
-    f('checkitempush', 3, 'int', 'read', 'checkitempush(itemId, count, a)', '1 when the items would fit into the bag.'),
+    f('checkitempush', 3, 'int', 'read', 'checkitempush(itemId, minus, plus)', '1 when the bag takes plus - minus more of the item: a free row and the weight.'),
     f('getpcbanglv', 0, 'int', 'read', 'getpcbanglv()', 'PC-bang level.'),
     f('getispcbangtime', 0, 'int', 'read', 'getispcbangtime()', '1 during PC-bang time.'),
     f('getyear', 0, 'int', 'draw', 'getyear()', 'Current year.'),

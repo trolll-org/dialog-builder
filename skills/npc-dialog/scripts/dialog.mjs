@@ -5,7 +5,7 @@
  * Checks, plays and exports an NPC dialog of R2 Online. No dependencies, no network, no child
  * processes; what it reads and writes is all in files.mjs.
  */
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { COMMANDS, FUNCTIONS, compileNpcScript } from './lib/npc-script/index.mjs'
 import { analyzeDialog, scanGuiText } from './lib/guitext/index.mjs'
@@ -20,8 +20,9 @@ const HELP = `usage: node dialog.mjs <command>
   check   <folder>                          compile the script, check the window, compare the two
   test    <folder> [--trace]                play tests.json, look for rewards without a condition
   preview <folder>                          out/preview.html
-  export  <folder> [--langpack <file>]      out/script.sql and out/langpack-row.tsv, or a full
-                                            out/LangPack.tsv made from <file> (which is only read)
+  export  <folder> [--langpack <file>]      out/script.sql and out/langpack-row.tsv, or a full copy
+                                            of <file> with the window in it, under the same name in
+                                            out/ (<file> itself is only read)
   extract <folder> --langpack <file> --npc <id> [--nation <n>]
                                             start a new folder from the window of an existing NPC
   words   [text...]                         search the commands and functions of the language
@@ -131,8 +132,8 @@ function commandPreview(folder) {
 function commandExport(folder, { langpack }) {
   const dialog = load(folder)
   const id = npcId(dialog)
-  const database = dialog.settings.database ?? 'mssql'
-  if (!DATABASES.includes(database)) throw new UserError(`dialog.json: "database" is one of ${DATABASES.join(', ')}`)
+  const database = dialog.settings.database
+  if (!DATABASES.includes(database)) throw new UserError('dialog.json needs "database": "mssql" (the original server) or "postgres" (Trolll Host)')
   const result = inspect(dialog)
   if (!result.ok) {
     report(result)
@@ -148,9 +149,11 @@ function commandExport(folder, { langpack }) {
     const nation = dialog.settings.nation ?? mainNation(findDialogs(before))
     if (nation === null) throw new UserError('this LangPack.tsv has no NPC windows; set "nation" in dialog.json')
     const { text, action } = putDialog(before, nation, id, dialog.layout)
-    console.log(`${writeResult(folder, 'LangPack.tsv', encodeLangPack(text))} (row of NPC ${id}, nation ${nation}: ${action}; every other row unchanged)`)
+    // The client looks for its file by name (LangPaRU.tsv, LangPack.tsv…), so the copy keeps it
+    const name = /\.tsv$/i.test(langpack) ? basename(langpack) : 'LangPack.tsv'
+    console.log(`${writeResult(folder, name, encodeLangPack(text))} (row of NPC ${id}, nation ${nation}: ${action}; every other row unchanged)`)
   }
-  console.log(`${writeResult(folder, 'script.sql', '\uFEFF' + scriptSql(database, id, dialog.script))} (${database})`)
+  console.log(`${writeResult(folder, 'script.sql', (database === 'mssql' ? '\uFEFF' : '') + scriptSql(database, id, dialog.script))} (${database})`)
   return true
 }
 
@@ -163,8 +166,9 @@ function commandExtract(folder, { langpack, npc, nation }) {
   const row = rows.find((r) => r.id === id && r.nation === wanted)
   if (!row) throw new UserError(`no window of NPC ${npc} (nation ${wanted}) in ${langpack}`)
   console.log(writeNew(folder, 'layout.xml', dialogText(text, row).replace(/\r\n/g, '\n')))
-  console.log(writeNew(folder, 'dialog.json', JSON.stringify({ npc: id, nation: wanted, database: 'mssql' }, null, 2) + '\n'))
-  console.log(`script.txt is not in the client: ask the server for it: SELECT mScriptText FROM TblDialogScript WHERE mMId = ${id}`)
+  console.log(writeNew(folder, 'dialog.json', JSON.stringify({ npc: id, ...(nation === undefined ? {} : { nation: wanted }) }, null, 2) + '\n'))
+  console.log('dialog.json still needs "database": "mssql" or "postgres"')
+  console.log(`script.txt is not in the client: ask the server for it: SELECT mScriptText FROM TblDialogScript WHERE mMId = ${id} (parm.TblDialogScript on postgres)`)
   return true
 }
 

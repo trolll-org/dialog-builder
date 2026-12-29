@@ -13,7 +13,7 @@ const STYLE = `
   section { width: 320px } h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: #8d929c }
   section:target .gt-page { outline: 2px solid #d9b45b }
   .gt-page { min-height: 220px; max-height: 520px; overflow: auto; padding: 14px; background: #0b0c0e; border: 1px solid #4a4335; color: #fff }
-  .gt-page p { margin: 0; display: inline; white-space: pre-wrap } .gt-page a { color: inherit; text-decoration: none }
+  .gt-page p { margin: 0; display: inline; white-space: break-spaces; word-break: break-all } .gt-page a { color: inherit; text-decoration: none }
   .gt-page a:hover { text-decoration: underline } .gt-page small { color: #6d727c; font-size: 11px }
   .gt-item { border: 1px dashed #6d727c }`
 
@@ -34,7 +34,7 @@ export function previewHtml(title, layout) {
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>${escape(title)}</title><style>${STYLE}</style></head>
-<body><h1>${escape(title)}</h1><p class="note">An approximate view: fonts and line widths differ in the game. Gray notes are not part of the text.</p>
+<body><h1>${escape(title)}</h1><p class="note">An approximate view: fonts and line widths differ in the game, which breaks a long line at any letter, as here. Gray notes are not part of the text.</p>
 <main>
 ${sections.join('\n')}
 </main></body></html>

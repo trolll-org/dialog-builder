@@ -58,8 +58,31 @@ test('a page that does not exist and a script that does not compile are errors',
 test('a reward without a condition is found, also behind an accepted quest', () => {
   const unchecked = run('check', dialog('unchecked', { 'script.txt': (text) => text.replace('if pelts < 5', 'if pelts < 0') }).path)
   assert.match(unchecked.out, /free-reward: menu 2 → 3 gives pushitem\(409, 3000\)/)
-  const endless = run('check', dialog('endless', { 'script.txt': (text) => text.replace('if pelts < 5', 'if pelts < 0').replace('setflag(1010, 99)\n', '\n') }).path)
+  const endless = run('check', dialog('endless', { 'script.txt': (text) => text.replace('if pelts < 5', 'if pelts < 0').replace(/\t*setflag\(1010, 99\)\n/, '') }).path)
   assert.match(endless.out, /endless-reward: .*again and again/)
+})
+
+test('a tab before a remark and a line with only a tab are errors: the server refuses such a script', () => {
+  const remark = run('check', dialog('tab-remark', { 'script.txt': (text) => text.replace('\t\tsetflag(1010, 99)\n', '\t\t// done\n\t\tsetflag(1010, 99)\n') }).path)
+  assert.equal(remark.code, 1)
+  assert.match(remark.out, /error script\.txt:\d+ compile-error: a tab stands before the remark/)
+  const empty = run('check', dialog('tab-line', { 'script.txt': (text) => text.replace('\t\tsetflag(1010, 99)\n', '\t\n\t\tsetflag(1010, 99)\n') }).path)
+  assert.match(empty.out, /compile-error: the line holds only a tab/)
+})
+
+test('checklimit does not hide a free reward, and a scenario can fill the quest list, forge a number and see what is not simulated', () => {
+  const { folder, path } = dialog('limit')
+  writeFileSync(join(folder, 'script.txt'), 'var param menu\nvar int limit\nvar int weight\nlimit = checklimit()\nweight = getitemweight(409, 5)\nif menu == 1\n\tif limit == 1\n\t\topendialog(2)\n\t\tscript_exit()\n\tendif\n\tpushitem(409, 5)\n\topendialog(4, weight)\n\tscript_exit()\nendif\nopendialog(0, 1)\n')
+  assert.match(run('check', path).out, /endless-reward: menu 1 gives pushitem\(409, 5\)/)
+  const play = (step, player = {}) => {
+    writeFileSync(join(folder, 'tests.json'), JSON.stringify([{ name: 'forged', player, steps: [step] }]))
+    return run('test', path, '--trace')
+  }
+  assert.match(play({ click: 1, page: 4 }).out, /no button act=0 val=1 on a closed window/)
+  const forged = play({ click: 1, forged: true, page: 4 })
+  assert.equal(forged.code, 0, forged.out)
+  assert.match(forged.out, /line 5: getitemweight\(409, 5\): not simulated/)
+  assert.equal(play({ click: 1, forged: true, page: 2 }, { questListFull: true }).code, 0)
 })
 
 test('a flag the server does not keep is an error', () => {
@@ -112,6 +135,30 @@ test('export changes one row of the LangPack and nothing else', () => {
   assert.equal(run('extract', 'npc-dialogs/again', '--langpack', 'LangPack.tsv', '--npc', '35').code, 2, 'an existing file is not replaced')
 })
 
+test('the copy of the LangPack keeps its name, and a second NPC goes into the result of the first', () => {
+  mkdirSync(join(project, 'client'))
+  writeFileSync(join(project, 'client/LangPaRU.tsv'), utf16(PACK))
+  const first = dialog('first', { 'dialog.json': (text) => text.replace(/\s*"nation": 6,/, '') })
+  const second = dialog('second', { 'dialog.json': (text) => text.replace(/\s*"nation": 6,/, '').replace('900001', '35') })
+  assert.equal(run('export', first.path, '--langpack', 'client/LangPaRU.tsv').code, 0)
+  assert.equal(run('export', second.path, '--langpack', `${first.path}/out/LangPaRU.tsv`).code, 0)
+  assert.deepEqual(readdirSync(join(second.folder, 'out')).sort(), ['LangPaRU.tsv', 'script.sql'])
+  const both = readFileSync(join(second.folder, 'out/LangPaRU.tsv')).subarray(2).toString('utf16le')
+  assert.equal(both.match(/Good to see you/g).length, 2)
+  rmSync(join(project, 'client'), { recursive: true })
+})
+
+test('extract leaves the database to the user, and export asks for it', () => {
+  writeFileSync(join(project, 'LangPack.tsv'), utf16(PACK))
+  assert.match(run('extract', 'npc-dialogs/taken', '--langpack', 'LangPack.tsv', '--npc', '35').out, /still needs "database"/)
+  const folder = join(project, 'npc-dialogs/taken')
+  assert.deepEqual(JSON.parse(readFileSync(join(folder, 'dialog.json'), 'utf8')), { npc: 35 })
+  writeFileSync(join(folder, 'script.txt'), 'opendialog(0)\n')
+  const result = run('export', 'npc-dialogs/taken', '--langpack', 'LangPack.tsv')
+  assert.equal(result.code, 2)
+  assert.match(result.out, /needs "database"/)
+})
+
 test('SQL keeps quotes and CRLF, for both databases', () => {
   for (const database of ['mssql', 'postgres']) {
     const { folder, path } = dialog(database, {
@@ -121,6 +168,7 @@ test('SQL keeps quotes and CRLF, for both databases', () => {
     assert.equal(run('export', path).code, 0)
     const sql = readFileSync(join(folder, 'out/script.sql'), 'utf8')
     assert.match(sql, /Mira''s quest/)
+    assert.equal(sql.startsWith('\uFEFF'), database === 'mssql', 'psql may stumble over a byte order mark')
     assert.doesNotMatch(sql, /[^\r]\n/)
     assert.match(sql, database === 'mssql' ? /\[dbo\]\.\[TblDialogScript\]/ : /parm\.tbldialogscript/)
   }

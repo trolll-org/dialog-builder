@@ -30,6 +30,47 @@ endif
 
 The state (`quest`) is asked before the button (`menu`), so a click that does not belong to the state does nothing. `room = checkslot(1)` stands at the top with the other reads.
 
+Taking it, with a level and a free place in the quest list, and giving it up:
+
+```
+if quest == 0 and menu == 1
+	if level < 5
+		opendialog(5, level)
+		script_exit()
+	endif
+	if limit == 1
+		opendialog(7)
+		script_exit()
+	endif
+	setflag(1010, 1)
+	opendialog(2)
+	script_exit()
+endif
+if quest == 1 and menu == 4
+	setflag(1010, 0)
+	opendialog(0)
+	script_exit()
+endif
+```
+
+`limit = checklimit()` and `level = getlevel()` stand at the top.
+
+## Is there room for the reward
+
+A bag has slots and a weight limit, and `pushitem` ends the run when either is short. For one kind of item ask once, `fits = checkitempush(900200, 0, 3)`. For several kinds add the weights up:
+
+```
+room = checkslot(2)
+weight = getitemweight(900200, 3)
+more = getitemweight(409, 3000)
+weight = weight + more
+fits = checkweight(weight)
+if room == 0 or fits == 0
+	opendialog(6)
+	script_exit()
+endif
+```
+
 ## Shop with a talk
 
 Buying and selling need no script: `act=1 val=<buy list>` and `act=2 val=<sell list>` in the window. The script only opens page 0:

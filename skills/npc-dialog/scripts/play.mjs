@@ -51,7 +51,8 @@ function click(script, options) {
 /**
  * Runs one scenario. A step is a click on the NPC (`click: 0`), on a button (`click: N` of
  * `act=0 val=N`) or on a page link (`link: N`). The player keeps items and flags between the steps,
- * and a button must be on the page that is open, as it must be for a real player.
+ * and a button must be on the page that is open, as it must be for a real player; `forged: true` lifts
+ * that, for a number sent by a changed game client.
  */
 export function playScenario(layout, script, scenario) {
   const failures = []
@@ -76,7 +77,7 @@ export function playScenario(layout, script, scenario) {
       log.push(`${where}: link → page ${page}`)
     } else {
       const menu = step.click ?? 0
-      if (menu !== 0) {
+      if (menu !== 0 && step.forged !== true) {
         const shown = layout.actions.some((action) => action.onPage === page && action.act === 0 && action.val === menu)
         if (!shown) fail(`no button act=0 val=${menu} on ${page === null ? 'a closed window' : `page ${page}`}`)
       }
@@ -87,6 +88,7 @@ export function playScenario(layout, script, scenario) {
       values = run.trace.filter((entry) => entry.word === 'opendialog').at(-1)?.args.length - 1 || 0
       const did = run.trace.filter((entry) => entry.kind === 'command' && entry.word !== 'opendialog').map(call)
       log.push(`${where}: menu ${menu} → ${page === null ? 'window closed' : `page ${page}`}${did.length > 0 ? `; ${did.join(', ')}` : ''}`)
+      for (const note of new Set(run.trace.filter((entry) => entry.note?.startsWith('not simulated')).map((entry) => `line ${entry.line}: ${call(entry)}: ${entry.note}`))) log.push(`        ${note}`)
       if (run.refused) log.push(`        line ${run.refused.line}: ${call(run.refused)} ends the run: the quest is finished (99), and the server lets no ordinary player change that`)
 
       if (run.cut) fail('the script never ends')
@@ -116,7 +118,8 @@ export function findFreeRewards(script) {
   const menus = [...new Set([0, ...script.menuValues.map((entry) => entry.value)])]
   const found = new Map()
   for (const level of [1, 99]) {
-    const start = playerOf({ level, items: {}, questChecksPass: false })
+    // Room in the quest list is no condition anyone has to earn
+    const start = playerOf({ level, items: {}, questChecksPass: false, questListFull: false })
     for (const gift of search(script, menus, start)) {
       if (found.has(gift.menu)) continue
       const again = search(script, menus, gift.state).some((other) => other.menu === gift.menu)

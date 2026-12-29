@@ -117,8 +117,15 @@ class Compiler {
                 line = line.slice(0, remark);
                 this.lexer.setLine(line);
             }
-            if (line.trim().length === 0)
+            if (line.length === 0)
                 continue;
+            // The server drops the spaces a line starts with, but not a tab: a line that is nothing but a
+            // tab, or a tab before a remark, is read as an instruction with an empty first word
+            if (line.trim().length === 0) {
+                throw this.errorAtLine(remark >= 0
+                    ? 'a tab stands before the remark: the server drops leading spaces but not tabs, reads an instruction here and refuses the whole script; indent the remark with spaces or not at all'
+                    : 'the line holds only a tab: the server drops leading spaces but not tabs, reads an instruction here and refuses the whole script; make the line empty');
+            }
             this.readInstruction();
         }
         for (const jump of this.jumps) {

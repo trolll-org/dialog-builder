@@ -213,10 +213,11 @@ class MockHost {
             case 'checkweight':
                 return valueFromInt(s.curWeight + int(0) <= s.maxWeight ? 1 : 0);
             case 'getitemweight':
-                entry.note = 'no item table: weight 0';
+                entry.note = 'not simulated: there is no item table, the weight reads as 0';
                 return valueFromInt(0);
             case 'checkitempush':
-                return valueFromInt(s.maxSlots - s.usedSlots > 0 ? 1 : 0);
+                // Nothing more to take always fits; else one free row and, weights being unknown, a bag not yet too heavy
+                return valueFromInt(int(2) - int(1) <= 0 || (s.maxSlots - s.usedSlots > 0 && s.curWeight <= s.maxWeight) ? 1 : 0);
             case 'getcurslot':
                 return valueFromInt(s.usedSlots);
             case 'getmaxslot':
@@ -234,8 +235,9 @@ class MockHost {
             case 'checkmonkill':
             case 'checkitem':
             case 'checktime':
-            case 'checklimit':
                 return valueFromInt(s.questChecksPass ? 0 : 1);
+            case 'checklimit':
+                return valueFromInt((s.questListFull ?? !s.questChecksPass) ? 1 : 0);
             case 'completequest':
                 return valueFromInt(0);
             case 'getlostexp':
