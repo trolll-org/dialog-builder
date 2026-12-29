@@ -1,6 +1,25 @@
+<div align="center">
+
+<img src=".github/logo.svg" width="96" height="96" alt="">
+
 # Trolll Dialog Builder
 
-[Русский](README.ru.md)
+**NPC dialogs and quests for R2 Online, written and checked by your AI assistant**
+
+[![Version](https://img.shields.io/github/v/release/trolll-org/dialog-builder?style=flat-square&labelColor=30363d&color=588157&label=version)](https://github.com/trolll-org/dialog-builder/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/trolll-org/dialog-builder/test.yml?branch=main&style=flat-square&labelColor=30363d&label=tests)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml)
+[![CodeQL](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=Analyze%20%28javascript-typescript%29&style=flat-square&labelColor=30363d&label=CodeQL)](https://github.com/trolll-org/dialog-builder/actions/workflows/github-code-scanning/codeql)
+[![License: GPL-3.0](https://img.shields.io/github/license/trolll-org/dialog-builder?style=flat-square&labelColor=30363d&color=588157)](LICENSE)
+
+[![Agent Skill: Claude Code](https://img.shields.io/badge/Agent%20Skill-Claude%20Code-588157?style=flat-square&labelColor=30363d&logo=claude&logoColor=white)](#install)
+[![network: none](https://img.shields.io/badge/network-none-588157?style=flat-square&labelColor=30363d)](#what-it-does-on-your-computer)
+[![dependencies: 0](https://img.shields.io/badge/dependencies-0-588157?style=flat-square&labelColor=30363d)](tests/safety.test.mjs)
+[![hooks: none](https://img.shields.io/badge/hooks-none-588157?style=flat-square&labelColor=30363d)](tests/safety.test.mjs)
+[![release: signed](https://img.shields.io/badge/release-signed-588157?style=flat-square&labelColor=30363d)](https://github.com/trolll-org/dialog-builder/attestations)
+
+**English** · [Русский](README.ru.md) · [Editor in the browser](https://editor.trolll.org/dialog)
+
+</div>
 
 Tell your AI assistant what an NPC should say and do. This plugin makes it write both halves of an **R2 Online** dialog, the window and the server script, and checks them before you put anything on your server.
 
@@ -12,24 +31,38 @@ You get a page to look at, an SQL file, and a LangPack with the new window.
 - **Finds reward holes:** tries every menu number in every order as a player with an empty bag, and reports rewards that can be taken without earning them or again and again.
 - **Plays the quest click by click** with a mock player: items, flags, pages.
 
+## Tests
+
+All tests run on nine machines after every change. The results update by themselves:
+
+| | Node 22 | Node 24 | Node 26 |
+|---|:---:|:---:|:---:|
+| **Windows** | [![Windows, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Windows, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Windows, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
+| **Linux** | [![Linux, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Linux, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Linux, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
+| **macOS** | [![macOS, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![macOS, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![macOS, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
+
 ## Install
 
 Needs [Node.js](https://nodejs.org) 22.13 or newer.
 
-**The short way.** Write to Claude Code:
-
-```
-Install the skill https://github.com/trolll-org/dialog-builder
-```
+> [!TIP]
+> **The short way.** Write to Claude Code:
+>
+> ```
+> Install the skill https://github.com/trolll-org/dialog-builder
+> ```
 
 It copies the folder `skills/npc-dialog` into `~/.claude/skills/`. You can copy it yourself, too. For a new version, write the same again. To remove the skill, delete the folder.
 
-**As a plugin,** with updates through the catalog:
+<details>
+<summary><b>As a plugin,</b> with updates through the catalog</summary>
 
 ```
 /plugin marketplace add trolll-org/plugins
 /plugin install trolll-dialog-builder@trolll
 ```
+
+</details>
 
 Choose one of the two, not both. Then just ask for an NPC, or type `/npc-dialog` (`/trolll-dialog-builder:npc-dialog` for the plugin).
 

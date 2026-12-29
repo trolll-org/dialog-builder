@@ -1,6 +1,25 @@
+<div align="center">
+
+<img src=".github/logo.svg" width="96" height="96" alt="">
+
 # Trolll Dialog Builder
 
-[English](README.md)
+**Диалоги и квесты NPC для R2 Online: пишет и проверяет ваш ИИ-помощник**
+
+[![Version](https://img.shields.io/github/v/release/trolll-org/dialog-builder?style=flat-square&labelColor=30363d&color=588157&label=version)](https://github.com/trolll-org/dialog-builder/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/trolll-org/dialog-builder/test.yml?branch=main&style=flat-square&labelColor=30363d&label=tests)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml)
+[![CodeQL](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=Analyze%20%28javascript-typescript%29&style=flat-square&labelColor=30363d&label=CodeQL)](https://github.com/trolll-org/dialog-builder/actions/workflows/github-code-scanning/codeql)
+[![License: GPL-3.0](https://img.shields.io/github/license/trolll-org/dialog-builder?style=flat-square&labelColor=30363d&color=588157)](LICENSE)
+
+[![скилл для: Claude Code](https://img.shields.io/badge/%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%20%D0%B4%D0%BB%D1%8F-Claude%20Code-588157?style=flat-square&labelColor=30363d&logo=claude&logoColor=white)](#установка)
+[![сеть: не использует](https://img.shields.io/badge/%D1%81%D0%B5%D1%82%D1%8C-%D0%BD%D0%B5%20%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B5%D1%82-588157?style=flat-square&labelColor=30363d)](#что-он-делает-на-вашем-компьютере)
+[![зависимости: 0](https://img.shields.io/badge/%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8-0-588157?style=flat-square&labelColor=30363d)](tests/safety.test.mjs)
+[![хуки: нет](https://img.shields.io/badge/%D1%85%D1%83%D0%BA%D0%B8-%D0%BD%D0%B5%D1%82-588157?style=flat-square&labelColor=30363d)](tests/safety.test.mjs)
+[![релиз: подписан](https://img.shields.io/badge/%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D0%BD-588157?style=flat-square&labelColor=30363d)](https://github.com/trolll-org/dialog-builder/attestations)
+
+[English](README.md) · **Русский** · [Редактор в браузере](https://editor.trolll.org/dialog)
+
+</div>
 
 Опишите ИИ-помощнику, что NPC должен говорить и делать. С этим плагином он напишет обе половины диалога **R2 Online**, окно и серверный скрипт, и проверит их до того, как вы что-то поставите на сервер.
 
@@ -12,24 +31,38 @@
 - **Находит дыры в наградах:** перебирает номера меню в разном порядке от лица игрока с пустой сумкой и показывает награды, которые можно взять не заслужив или брать снова и снова.
 - **Проходит квест по кликам** за условного игрока: предметы, флаги, страницы.
 
+## Тесты
+
+После каждого изменения все тесты запускаются на девяти машинах. Результаты обновляются сами:
+
+| | Node 22 | Node 24 | Node 26 |
+|---|:---:|:---:|:---:|
+| **Windows** | [![Windows, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Windows, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Windows, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28windows-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
+| **Linux** | [![Linux, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Linux, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![Linux, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28ubuntu-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
+| **macOS** | [![macOS, Node 22](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2022%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![macOS, Node 24](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2024%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) | [![macOS, Node 26](https://img.shields.io/github/check-runs/trolll-org/dialog-builder/main?nameFilter=test%20%28macos-latest%2C%2026%29&style=flat-square&label=)](https://github.com/trolll-org/dialog-builder/actions/workflows/test.yml) |
+
 ## Установка
 
 Нужен [Node.js](https://nodejs.org) 22.13 или новее.
 
-**Коротко.** Напишите в Claude Code:
-
-```
-Установи скилл https://github.com/trolll-org/dialog-builder
-```
+> [!TIP]
+> **Коротко.** Напишите в Claude Code:
+>
+> ```
+> Установи скилл https://github.com/trolll-org/dialog-builder
+> ```
 
 Он скопирует папку `skills/npc-dialog` в `~/.claude/skills/`. Можно скопировать её и самому. Чтобы поставить новую версию, напишите то же ещё раз. Чтобы убрать скилл, удалите папку.
 
-**Плагином,** с обновлением через каталог:
+<details>
+<summary><b>Плагином,</b> с обновлением через каталог</summary>
 
 ```
 /plugin marketplace add trolll-org/plugins
 /plugin install trolll-dialog-builder@trolll
 ```
+
+</details>
 
 Выберите что-то одно, вместе они не нужны. Дальше просто попросите сделать NPC или наберите `/npc-dialog` (для плагина `/trolll-dialog-builder:npc-dialog`).
 
